@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Доступ по паролю</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1115;color:#e6e8ec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .box{width:100%;max-width:360px;padding:28px;border-radius:14px;background:#181b22;border:1px solid #2a2f3a;box-shadow:0 12px 36px rgba(0,0,0,.4)}
+  h1{margin:0 0 8px;font-size:19px}
+  p{margin:0 0 18px;font-size:13px;color:#9aa3b2}
+  input{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:8px;border:1px solid #343b49;background:#0f1115;color:#fff;font-size:15px;margin-bottom:12px}
+  button{width:100%;padding:11px;border-radius:8px;border:0;background:#4f8cff;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  button:hover{background:#3b7bf5}
+  .err{color:#ff6b6b;font-size:13px;margin-top:10px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="box" id="box" style="display:none">
+  <h1>Гайды Claude (RU)</h1>
+  <p>Введите пароль для просмотра</p>
+  <form id="f">
+    <input id="p" type="password" placeholder="Пароль" autocomplete="current-password" autofocus required>
+    <button type="submit">Открыть</button>
+    <div class="err" id="e"></div>
+  </form>
+</div>
+<script>
+const S="LfK44I5sZoxjKVYpzPNWYQ==",I="cMcsr3AC9x9rcIKQ",C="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";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(pass){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(S),iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(I)},key,b64(C));
+  return new TextDecoder().decode(pt);
+}
+async function tryUnlock(pass,silent){
+  try{
+    const html=await dec(pass);
+    localStorage.setItem("cg_ru_pass",pass);
+    document.open();document.write(html);document.close();
+  }catch(err){
+    if(!silent) document.getElementById("e").textContent="Неверный пароль";
+    else { localStorage.removeItem("cg_ru_pass"); document.getElementById("box").style.display="block"; }
+  }
+}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();tryUnlock(document.getElementById("p").value,false);});
+const saved=localStorage.getItem("cg_ru_pass");
+if(saved) tryUnlock(saved,true); else document.getElementById("box").style.display="block";
+</script>
+</body>
+</html>
