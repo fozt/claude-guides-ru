@@ -8,7 +8,7 @@
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const syncTheme = () => {
     const dark = root.getAttribute('data-theme') === 'dark';
-    const label = dark ? '切换到浅色模式' : '切换到深色模式';
+    const label = dark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему';
     themeBtns.forEach((b) => { b.setAttribute('aria-label', label); b.title = label; b.setAttribute('aria-pressed', String(dark)); });
     if (themeMeta) themeMeta.setAttribute('content', dark ? '#0b0b0c' : '#ffffff');
   };
@@ -60,13 +60,13 @@
     modal.className = 'wx-modal';
     modal.innerHTML = `
       <div class="wx-head">
-        <h3>微信咨询 · 未开放</h3>
-        <button class="wx-close" type="button" aria-label="关闭">&times;</button>
+        <h3>WeChat-консультация · Закрыто</h3>
+        <button class="wx-close" type="button" aria-label="Закрыть">&times;</button>
       </div>
       <div class="wx-body">
-        <div class="qr-off" role="img" aria-label="微信二维码占位，暂未开放"><b>占位中</b><span>未开放</span></div>
-        <p><strong>微信入口暂时没有开放</strong><br>这里先占个位。想交流防封经验、封号情况和使用问题，先进 Telegram 交流群。</p>
-        <a class="btn btn-primary tg-go" href="${TG_URL}" target="_blank" rel="noopener">进 Telegram 交流群</a>
+        <div class="qr-off" role="img" aria-label="WeChat QR временно недоступен"><b>Временно</b><span>недоступно</span></div>
+        <p><strong>Вход в WeChat временно закрыт</strong><br>Для обсуждения защиты от банов и подписок переходите в Telegram-чат.</p>
+        <a class="btn btn-primary tg-go" href="${TG_URL}" target="_blank" rel="noopener">Перейти в Telegram-чат</a>
       </div>
     `;
     document.body.appendChild(modal);
@@ -84,7 +84,7 @@
     });
   });
 
-  /* 2b. Telegram 交流群弹窗：二维码是 public/tg-qr.png，换群时用 npm run tg-qr 重新生成，并同步改上面的 TG_URL 和各页面里的链接 */
+  /* 2b. Telegram-чат弹窗：二维码是 public/tg-qr.png，换群时用 npm run tg-qr 重新生成，并同步改上面的 TG_URL 和各页面里的链接 */
   const ensureTgModal = () => {
     let modal = document.getElementById('tg-modal');
     if (modal) return modal;
@@ -93,15 +93,15 @@
     modal.className = 'wx-modal';
     modal.innerHTML = `
       <div class="wx-head">
-        <h3>Telegram 交流群</h3>
-        <button class="wx-close" type="button" aria-label="关闭">&times;</button>
+        <h3>Telegram-чат</h3>
+        <button class="wx-close" type="button" aria-label="Закрыть">&times;</button>
       </div>
       <div class="wx-body">
         <div class="wx-qr-wrap">
-          <img src="tg-qr.png" width="204" height="204" alt="Telegram 交流群二维码">
+          <img src="tg-qr.png" width="204" height="204" alt="QR-код Telegram-чата">
         </div>
-        <p><strong>〖雪踏乌云〗AI订阅 | U卡交流群</strong><br>用手机扫码进群，交流订阅、防封经验和封号情况。</p>
-        <a class="btn btn-primary tg-go" href="${TG_URL}" target="_blank" rel="noopener">在 Telegram 里打开</a>
+        <p><strong>〖雪踏乌云〗AI订阅 | U卡交流群</strong><br>Отсканируйте QR-код телефоном, чтобы войти в чат.</p>
+        <a class="btn btn-primary tg-go" href="${TG_URL}" target="_blank" rel="noopener">Открыть в Telegram</a>
         <p class="tg-link">${TG_URL.replace('https://', '')}</p>
       </div>
     `;
@@ -180,7 +180,7 @@
       try {
         await navigator.clipboard.writeText(text);
         const orig = btn.textContent;
-        btn.textContent = '已复制 ✓';
+        btn.textContent = 'Скопировано ✓';
         setTimeout(() => (btn.textContent = orig), 1800);
       } catch {
         const ta = document.createElement('textarea');
@@ -189,8 +189,8 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        btn.textContent = '已复制 ✓';
-        setTimeout(() => (btn.textContent = '复制内容'), 1800);
+        btn.textContent = 'Скопировано ✓';
+        setTimeout(() => (btn.textContent = 'Скопировать'), 1800);
       }
     });
   });
@@ -203,7 +203,7 @@
   if (pager && !NO_SHARE.includes(slug)) {
     const row = document.createElement('div');
     row.className = 'share-row';
-    row.innerHTML = '<p>觉得有用，发给正在用 Claude 的朋友。</p><button type="button" class="btn btn-outline btn-sm">复制本页链接</button>';
+    row.innerHTML = '<p>Полезно? Отправьте другу, который пользуется Claude.</p><button type="button" class="btn btn-outline btn-sm">Скопировать ссылку</button>';
     pager.before(row);
     const btn = row.querySelector('button');
     btn.addEventListener('click', async () => {
@@ -220,9 +220,9 @@
         document.execCommand('copy');
         ta.remove();
       }
-      btn.textContent = '已复制 ✓';
+      btn.textContent = 'Скопировано ✓';
       clearTimeout(btn._t);
-      btn._t = setTimeout(() => (btn.textContent = '复制本页链接'), 1800);
+      btn._t = setTimeout(() => (btn.textContent = 'Скопировать ссылку'), 1800);
     });
   }
 
@@ -240,30 +240,30 @@
 
     const findingsMap = {
       net: {
-        35: { text: '<strong>公共机场/多人共享节点</strong>是头号封号诱因：出口 IP 已被高频标记，且节点频繁切换。', link: '/ip', label: '看家宽 IP 怎么挑' },
-        20: { text: '<strong>普通机房 VPS / 独享数据中心 IP</strong> 依然在 IDC ASN 段内，容易触发高风险验证。', link: '/ip#idc-vs-res', label: '理解机房与家宽区别' },
+        35: { text: '<strong>Публичный VPN / общая нода</strong> — главная причина банов: выходной IP давно помечен, а узлы постоянно меняются.', link: 'ip.html', label: 'Как выбрать домашний IP' },
+        20: { text: '<strong>Обычный датацентровый VPS / выделенный IDC IP</strong> всё равно находится в подсети хостинга и часто вызывает KYC.', link: 'ip.html#idc-vs-res', label: 'Разница между IDC и домашним IP' },
         5: null,
       },
       leak: {
-        20: { text: '<strong>未做 WebRTC / DNS 防泄漏与断网保护</strong>：代理瞬间断连时本地真实 IP 会直接裸奔上报。', link: '/risk-control#leaks', label: '按清单自查泄漏' },
-        10: { text: '<strong>缺少断网保护（Kill Switch）</strong>：切网或休眠唤醒瞬间仍存在直连风险。', link: '/risk-control#killswitch', label: '配置断网保护' },
+        20: { text: '<strong>Нет защиты от утечек WebRTC / DNS и Kill Switch</strong>: при кратковременном обрыве прокси утекает ваш реальный IP.', link: 'risk-control.html#leaks', label: 'Проверить утечки по чеклисту' },
+        10: { text: '<strong>Нет Kill Switch (защиты от обрыва)</strong>: при смене сети или пробуждении ноутбука возможен прямой выход в сеть.', link: 'risk-control.html#killswitch', label: 'Настроить Kill Switch' },
         0: null,
       },
       pay: {
-        20: { text: '<strong>第三方虚拟卡 / 代充通道</strong>常因高拒付率 BIN 段或同卡多号牵连触发封号，且封后无法追回。', link: '/open-account#payment', label: '看支付方式横评' },
-        15: { text: '<strong>国内卡/外币卡网页直付</strong>风控严格，一旦被封难以追回当月订阅费。', link: '/open-account#ios', label: '为什么推荐 iOS 订阅' },
+        20: { text: '<strong>Виртуальные карты / посредники</strong> часто вызывают KYC или бан из-за засвеченных BIN и не дают вернуть деньги.', link: 'open-account.html#payment', label: 'Сравнение способов оплаты' },
+        15: { text: '<strong>Прямая оплата картой на сайте</strong> проходит жёсткий антифрод Stripe, а при бане сложно вернуть оплату за месяц.', link: 'open-account.html#ios', label: 'Почему рекомендуют iOS-подписку' },
         3: null,
       },
       multi: {
-        18: { text: '<strong>一台电脑轮换多个 Claude 账号</strong>可以，但这些号会被关联：一个被封或弹出 KYC，其他号要马上停。', link: '/risk-control#multi-account', label: '看多号连坐机制' },
+        18: { text: '<strong>Несколько аккаунтов Claude на одном ПК</strong> связаны между собой: если один словил бан или KYC, остальные нужно сразу остановить.', link: 'risk-control.html#multi-account', label: 'Механизм цепного бана' },
         0: null,
       },
       age: {
-        10: { text: '<strong>新注册空白邮箱 / 接码注册号</strong>初始信任权重低，更容易在早期弹出身份验证。', link: '/open-account#accounts', label: '账号权重准备指南' },
+        10: { text: '<strong>Свежая пустая почта / авторег</strong> имеет низкий стартовый траст и чаще вызывает KYC.', link: 'open-account.html#accounts', label: 'Как подготовить аккаунт' },
         0: null,
       },
       client: {
-        5: { text: '<strong>网页端 + Claude Code 混用</strong>时，务必确保终端代理与浏览器走同一条洁净出口。', link: '/claude-code#proxy', label: '终端代理一致性配置' },
+        5: { text: '<strong>При связке веб + Claude Code</strong> убедитесь, что терминал и браузер выходят через один и тот же чистый IP.', link: 'claude-code.html#proxy', label: 'Настройка прокси для терминала' },
         0: null,
       },
     };
@@ -280,21 +280,21 @@
       scoreEl.textContent = score;
       barEl.style.width = score + '%';
 
-      let levelText = '较稳健';
+      let levelText = 'Надёжно';
       let tagClass = 'tag tag-safe';
       let barColor = 'var(--sage)';
-      let summary = '你的核心环境维度比较规范，继续保持固定出口即可；可按需查漏补缺。';
+      let summary = 'Основные параметры окружения в порядке. Держите фиксированный выходной IP и периодически проверяйте утечки.';
 
       if (score >= 65) {
-        levelText = '高危封号区';
+        levelText = 'Высокий риск бана';
         tagClass = 'tag tag-danger';
         barColor = 'var(--crimson)';
-        summary = '当前组合存在多项 Anthropic 高权重风控信号，极易触发 KYC 或直接停号，建议先按下方清单整改再升级高价套餐。';
+        summary = 'В текущей конфигурации сразу несколько критичных триггеров антифрода Anthropic — высок риск KYC или бана. Сначала закройте пункты ниже.';
       } else if (score >= 35) {
-        levelText = '中等风险';
+        levelText = 'Средний риск';
         tagClass = 'tag tag-warn';
         barColor = 'var(--amber)';
-        summary = '短期可能能用，但遇到平台风控收紧或重度使用 Claude Code 时容易翻车，建议优先补齐标红短板。';
+        summary = 'На короткой дистанции может работать, но при закручивании гаек или активной работе в Claude Code велик риск слёта.';
       }
 
       levelEl.className = tagClass;
@@ -310,7 +310,7 @@
         }
       }
       if (!items.length) {
-        items.push('<li><strong>未检测到明显高危短板</strong>：建议定期复查 WebRTC 与 DNS 状态。<a href="/risk-control#checklist">查看日常维护清单 →</a></li>');
+        items.push('<li><strong>Критичных проблем не найдено</strong>: периодически проверяйте WebRTC и DNS. <a href="risk-control.html#checklist">Чеклист обслуживания →</a></li>');
       }
       listEl.innerHTML = items.join('');
     };
@@ -405,20 +405,20 @@
       var q = function (k) { return w.querySelector('[data-fleet-' + k + ']'); };
       if (!s) {
         w.setAttribute('data-state', 'error');
-        q('sum').textContent = '状态暂时读取不到';
-        q('time').textContent = '稍后会自动再试';
+        q('sum').textContent = 'Статус временно недоступен';
+        q('time').textContent = 'Повторная попытка позже';
         q('kpis').innerHTML = ''; q('lines').innerHTML = '';
         return;
       }
       w.setAttribute('data-state', s.status || 'error');
       q('sum').textContent = s.text || '';
-      q('time').textContent = '更新于 ' + when(d.updatedAt);
+      q('time').textContent = 'Обновлено ' + when(d.updatedAt);
       q('kpis').innerHTML =
-        '<div><b>' + n(s.aliveRate30d) + '%</b><span>30 天存活</span></div>' +
-        '<div><b>' + n(s.banRate30d) + '%</b><span>30 天封号</span></div>' +
-        '<div><b>' + n(s.avgAliveDays) + ' 天</b><span>平均存活</span></div>';
+        '<div><b>' + n(s.aliveRate30d) + '%</b><span>живы 30 дн.</span></div>' +
+        '<div><b>' + n(s.banRate30d) + '%</b><span>баны 30 дн.</span></div>' +
+        '<div><b>' + n(s.avgAliveDays) + ' дн.</b><span>сред. жизнь</span></div>';
       q('lines').innerHTML = (d.lines || []).map(function (l) {
-        return '<div><span class="fs-dot" data-state="' + (l.ok ? 'ok' : 'dead') + '"></span>' + esc(l.name) + ' ' + (l.ok ? '正常' : '异常') + '<em>30 天在线 ' + n(l.uptime30d) + '%</em></div>';
+        return '<div><span class="fs-dot" data-state="' + (l.ok ? 'ok' : 'dead') + '"></span>' + esc(l.name) + ' ' + (l.ok ? 'OK' : 'Сбой') + '<em>Аптайм 30д ' + n(l.uptime30d) + '%</em></div>';
       }).join('');
     });
   }

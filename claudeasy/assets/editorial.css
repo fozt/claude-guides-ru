@@ -2611,3 +2611,16 @@ html[data-theme="dark"] { --fs-ok: #3cb96a; --fs-ok-2: #7fae5f; --fs-warn: #e58a
 @media (max-width: 720px) { .nav-status { padding: 0 10px; } .nav-status-pop { display: none; } }
 @media (max-width: 420px) { .nav-status { width: 36px; padding: 0; justify-content: center; } .nav-status [data-fleet-text] { display: none; } }
 
+
+/* RU-TRANSLATION-LAYOUT-FIX */
+.btn, a.btn, button.btn, .cta, .diag-opt, .tag, .pill, .badge {
+  white-space: normal !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-wrap: break-word !important;
+  height: auto !important;
+  line-height: 1.35 !important;
+}
+.card, .route-card, .path-card, .diag-card, article {
+  overflow-wrap: break-word !important;
+}
